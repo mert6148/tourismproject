@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\TourismController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -13,6 +14,11 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [TourismController::class, 'home'])->name('home');
+Route::get('/about', [TourismController::class, 'about'])->name('about');
+Route::get('/contact', [TourismController::class, 'contact'])->name('contact');
+Route::post('/contact', [TourismController::class, 'submitContact'])->name('contact.submit');
+Route::get('/destinations', [TourismController::class, 'destinations'])->name('destinations.index');
+Route::get('/destinations/{destination:slug}', [TourismController::class, 'destination'])->name('destinations.show');
+Route::get('/trips', [TourismController::class, 'trips'])->name('trips.index');
+Route::get('/trips/{tourPackage:slug}', [TourismController::class, 'trip'])->name('trips.show');

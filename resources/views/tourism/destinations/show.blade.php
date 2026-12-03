@@ -1,0 +1,9 @@
+@extends('layouts.app')
+
+@section('title', $destination->name)
+@section('meta_description', $destination->excerpt)
+@section('content')
+    <section class="detail-hero" style="--detail-image: url('{{ $destination->image_url }}')"><div class="detail-shade"></div><div class="container detail-hero-content"><a class="back-link" href="{{ route('destinations.index') }}">← All destinations</a><span class="eyebrow eyebrow-light">{{ $destination->country }}@if($destination->region) <span class="dot-separator">·</span> {{ $destination->region }}@endif</span><h1>{{ $destination->name }}</h1><p>{{ $destination->excerpt }}</p></div></section>
+    <section class="section detail-body"><div class="container detail-layout"><div class="detail-copy"><span class="eyebrow">GET TO KNOW THE PLACE</span><h2>A place to slow down<br>and look a little closer.</h2><p>{{ $destination->description }}</p><p>Our local hosts know the favorite corners, the best tables, and when to leave the map in your pocket. Come curious; leave with stories worth telling.</p></div><aside class="detail-note"><span class="note-icon">✳</span><span class="eyebrow">THE GOOD STUFF</span><h3>Made for curious people.</h3><p>Small groups, thoughtful local guides, and a little breathing room built into every trip.</p><a class="text-link" href="{{ route('contact') }}">Ask us about {{ $destination->name }} <span aria-hidden="true">↗</span></a></aside></div></section>
+    @if ($tours->isNotEmpty())<section class="section related-section"><div class="container"><div class="section-heading"><div><span class="eyebrow">MAKE A FEW DAYS OF IT</span><h2>Trips in {{ $destination->name }}.</h2></div><a class="text-link" href="{{ route('trips.index') }}">All trips <span aria-hidden="true">↗</span></a></div><div class="tour-grid">@foreach ($tours as $tour)@include('components.tour-card', ['tour' => $tour])@endforeach</div></div></section>@endif
+@endsection
