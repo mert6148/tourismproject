@@ -215,6 +215,37 @@ INSERT INTO `tour_packages` (`id`, `destination_id`, `title`, `slug`, `excerpt`,
 -- --------------------------------------------------------
 
 --
+-- Tablo için tablo yapısı `reservations`
+--
+
+CREATE TABLE IF NOT EXISTS `reservations` (
+  `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT,
+  `tour_package_id` bigint UNSIGNED NOT NULL,
+  `customer_name` varchar(120) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `email` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `phone` varchar(40) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `guests` smallint UNSIGNED NOT NULL,
+  `preferred_departure_date` date DEFAULT NULL,
+  `note` text COLLATE utf8mb4_unicode_ci,
+  `status` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'pending',
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `reservations_tour_package_id_foreign` (`tour_package_id`),
+  CONSTRAINT `reservations_tour_package_id_foreign`
+    FOREIGN KEY (`tour_package_id`) REFERENCES `tour_packages` (`id`) ON DELETE RESTRICT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO `migrations` (`migration`, `batch`)
+SELECT '2026_12_04_000000_create_reservations_table', 2
+WHERE NOT EXISTS (
+  SELECT 1 FROM `migrations`
+  WHERE `migration` = '2026_12_04_000000_create_reservations_table'
+);
+
+-- --------------------------------------------------------
+
+--
 -- Tablo için tablo yapısı `users`
 --
 
