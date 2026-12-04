@@ -41,6 +41,12 @@ Requirements: PHP 8.1+, Composer, Node.js, and npm.
 
 The sample destinations and trip packages are managed by `DatabaseSeeder`; rerun `php artisan db:seed` to add or refresh them. Contact form submissions are validated and saved to `contact_inquiries`. The seeded photography is served by Unsplash, so those images require an internet connection.
 
+## Email and trip requests
+
+Set `TOURISM_CONTACT_EMAIL` to the real address that should receive contact messages and trip requests. Configure `MAIL_MAILER`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_ENCRYPTION`, and `MAIL_FROM_ADDRESS` for your mail provider in `.env`. Contact form messages are emailed to the travel team. Trip pages accept no-obligation requests with guest count and preferred date; requests are stored as `pending`, and no payment or confirmed booking is implied. The visitor and travel team receive email notifications when mail delivery is configured.
+
+Run `php artisan migrate` after updating to create the `reservations` table. Existing MySQL installations should apply this migration instead of re-importing the full SQL dump.
+
 ## Importing the MySQL schema
 
 For a MySQL or MariaDB setup, import `database/tourismproject.sql` into phpMyAdmin or run it with the MySQL client. The script creates the `tourismproject` database, Laravel framework tables, tourism tables, sample destinations and trips, and records the existing migrations. Set `DB_CONNECTION=mysql` and `DB_DATABASE=tourismproject` in `.env`, then set the database host and credentials for your environment. Import into a new database to preserve any existing data.
