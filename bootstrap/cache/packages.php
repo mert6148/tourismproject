@@ -1,4 +1,15 @@
 <?php return array (
+  'laraform/laraform-laravel' => 
+  array (
+    'aliases' => 
+    array (
+      'Laraform' => 'Laraform\\Laraform',
+    ),
+    'providers' => 
+    array (
+      0 => 'Laraform\\LaraformServiceProvider',
+    ),
+  ),
   'laravel/sail' => 
   array (
     'providers' => 
@@ -18,6 +29,13 @@
     'providers' => 
     array (
       0 => 'Laravel\\Tinker\\TinkerServiceProvider',
+    ),
+  ),
+  'monicahq/laravel-cloudflare' => 
+  array (
+    'providers' => 
+    array (
+      0 => 'Monicahq\\Cloudflare\\TrustedProxyServiceProvider',
     ),
   ),
   'nesbot/carbon' => 
@@ -41,6 +59,13 @@
       0 => 'Termwind\\Laravel\\TermwindServiceProvider',
     ),
   ),
+  'openai-php/laravel' => 
+  array (
+    'providers' => 
+    array (
+      0 => 'OpenAI\\Laravel\\ServiceProvider',
+    ),
+  ),
   'spatie/laravel-ignition' => 
   array (
     'aliases' => 
@@ -50,6 +75,13 @@
     'providers' => 
     array (
       0 => 'Spatie\\LaravelIgnition\\IgnitionServiceProvider',
+    ),
+  ),
+  'themsaid/wink' => 
+  array (
+    'providers' => 
+    array (
+      0 => 'Wink\\WinkServiceProvider',
     ),
   ),
 );

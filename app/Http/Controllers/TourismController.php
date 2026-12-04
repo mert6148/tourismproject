@@ -76,10 +76,40 @@ class TourismController extends BaseController
         ]);
     }
 
-    public function trips(): View
+    public function trips(Request $request): View
     {
+        $filters = $request->validate([
+            'q' => ['nullable', 'string', 'max:100'],
+            'destination' => ['nullable', 'string', 'exists:destinations,slug'],
+            'min_price' => ['nullable', 'numeric', 'min:0', 'max:1000000'],
+            'max_price' => ['nullable', 'numeric', 'min:0', 'max:1000000'],
+        ]);
+
+        $search = trim($filters['q'] ?? '');
+        $tours = TourPackage::with('destination')
+            ->when($search !== '', function ($query) use ($search): void {
+                $query->where(function ($query) use ($search): void {
+                    $query->where('title', 'like', "%{$search}%")
+                        ->orWhere('excerpt', 'like', "%{$search}%")
+                        ->orWhereHas('destination', function ($query) use ($search): void {
+                            $query->where('name', 'like', "%{$search}%")
+                                ->orWhere('country', 'like', "%{$search}%");
+                        });
+                });
+            })
+            ->when($filters['destination'] ?? null, function ($query, $destination): void {
+                $query->whereHas('destination', fn ($query) => $query->where('slug', $destination));
+            })
+            ->when(isset($filters['min_price']), fn ($query) => $query->where('price', '>=', $filters['min_price']))
+            ->when(isset($filters['max_price']), fn ($query) => $query->where('price', '<=', $filters['max_price']))
+            ->orderBy('sort_order')
+            ->orderBy('title')
+            ->paginate(9)
+            ->withQueryString();
+
         return view('tourism.trips.index', [
-            'tours' => TourPackage::with('destination')->orderBy('sort_order')->orderBy('title')->paginate(9),
+            'tours' => $tours,
+            'destinations' => Destination::orderBy('name')->get(['name', 'slug']),
         ]);
     }
 
