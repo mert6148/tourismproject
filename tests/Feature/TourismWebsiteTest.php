@@ -39,6 +39,14 @@ class TourismWebsiteTest extends TestCase
         $this->get('/trips/amalfi-slow-road')->assertOk()->assertSee('7 days');
     }
 
+    public function test_trip_catalog_can_filter_by_destination_and_price(): void
+    {
+        $this->get('/trips?destination=kyoto&min_price=2000')
+            ->assertOk()
+            ->assertSee('Kyoto, beyond the gates')
+            ->assertDontSee('The Amalfi slow road');
+    }
+
     public function test_contact_form_saves_a_valid_inquiry(): void
     {
         Mail::fake();
