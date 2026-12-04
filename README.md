@@ -41,6 +41,10 @@ Requirements: PHP 8.1+, Composer, Node.js, and npm.
 
 The sample destinations and trip packages are managed by `DatabaseSeeder`; rerun `php artisan db:seed` to add or refresh them. Contact form submissions are validated and saved to `contact_inquiries`. The seeded photography is served by Unsplash, so those images require an internet connection.
 
+## Importing the MySQL schema
+
+For a MySQL or MariaDB setup, import `database/tourismproject.sql` into phpMyAdmin or run it with the MySQL client. The script creates the `tourismproject` database, Laravel framework tables, tourism tables, sample destinations and trips, and records the existing migrations. Set `DB_CONNECTION=mysql` and `DB_DATABASE=tourismproject` in `.env`, then set the database host and credentials for your environment. Import into a new database to preserve any existing data.
+
 ## Tourism content
 
 - `Destination` stores destination copy, image URLs, location labels, and homepage featuring/order.
