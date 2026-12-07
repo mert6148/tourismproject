@@ -41,6 +41,31 @@ Requirements: PHP 8.1+, Composer, Node.js, and npm.
 
 The sample destinations and trip packages are managed by `DatabaseSeeder`; rerun `php artisan db:seed` to add or refresh them. Contact form submissions are validated and saved to `contact_inquiries`. The seeded photography is served by Unsplash, so those images require an internet connection.
 
+## Cache storage
+
+The cache backend is selected with `CACHE_DRIVER` in `.env`. Use `file` for local development (the default) or `database` to store cache entries and locks in the configured database. The database cache tables are created by `php artisan migrate`. Optional `CACHE_TABLE`, `CACHE_CONNECTION`, and `CACHE_LOCK_CONNECTION` settings let you select the cache table and database connections; `CACHE_PATH` can override the file cache directory. After changing cache settings in a deployment with cached configuration, run `php artisan config:cache`.
+
+## Python admin desktop
+
+The optional `static/static.py` desktop client uses Python's built-in Tkinter UI and HTTPS JSON requests to manage destinations and tour packages, change reservation statuses, and review or delete contact inquiries. No additional Python package is required. The Laravel API only issues two-hour admin tokens to the account whose email exactly matches `ADMIN_EMAIL`; tokens are held in memory, revoked on successful sign-out, and expire after two hours.
+
+1. Run `php artisan migrate`, set `ADMIN_EMAIL` in `.env`, and clear cached configuration with `php artisan config:clear`.
+2. Create the admin user using `php artisan tinker` and `\App\Models\User::create(['name' => 'Site Admin', 'email' => 'admin@example.com', 'password' => \Illuminate\Support\Facades\Hash::make('use-a-unique-password')]);`. Set `ADMIN_EMAIL` to that same email. Do not commit credentials.
+3. Start Laravel with `php artisan serve`, then launch the client from the project root using `python .\static\static.py`. Use `http://127.0.0.1:8000` only for local development; remote connections require HTTPS.
+
+## Python request and toolchain API
+
+The separate Python API validates registration/login request shapes and serves read-only .NET/Java command metadata. It does not create accounts, authenticate users, install toolchains, or execute commands. Its server binds to `127.0.0.1:8001`.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-python.txt
+.\.venv\Scripts\python.exe app.py
+```
+
+Available endpoints: `GET /health`, `GET /api/commands`, `GET /api/commands/dotnet`, `GET /api/commands/java`, `POST /api/requests/register/validate`, and `POST /api/requests/login/validate`. Command definitions live in `routes/command_data.py`.
+
+The checked environment already has .NET SDK `11.0.100`; Java is currently JRE `1.8.0_351`, and `javac` is not on `PATH`. No SDK/JDK installer was run. For system-wide installation, use the official [Microsoft .NET 11 SDK download](https://dotnet.microsoft.com/en-us/download/dotnet/11.0) and [Eclipse Temurin JDK 25 LTS downloads](https://adoptium.net/temurin/releases/?version=25). After installing JDK, open a new terminal and verify with `java -version` and `javac -version`.
+
 ## Email and trip requests
 
 Set `TOURISM_CONTACT_EMAIL` to the real address that should receive contact messages and trip requests. Configure `MAIL_MAILER`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_ENCRYPTION`, and `MAIL_FROM_ADDRESS` for your mail provider in `.env`. Contact form messages are emailed to the travel team. Trip pages accept no-obligation requests with guest count and preferred date; requests are stored as `pending`, and no payment or confirmed booking is implied. The visitor and travel team receive email notifications when mail delivery is configured.
