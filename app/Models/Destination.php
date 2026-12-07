@@ -12,11 +12,13 @@ class Destination extends Model
 
     protected $fillable = [
         'name', 'slug', 'country', 'region', 'excerpt', 'description',
-        'image_url', 'tag', 'is_featured', 'sort_order',
+        'image_url', 'tag', 'is_featured', 'sort_order', 'latitude', 'longitude',
     ];
 
     protected $casts = [
         'is_featured' => 'boolean',
+        'latitude' => 'decimal:7',
+        'longitude' => 'decimal:7',
     ];
 
     public function getRouteKeyName(): string

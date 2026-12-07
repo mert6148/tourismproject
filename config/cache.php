@@ -44,14 +44,14 @@ return [
 
         'database' => [
             'driver' => 'database',
-            'table' => 'cache',
-            'connection' => null,
-            'lock_connection' => null,
+            'table' => env('CACHE_TABLE', 'cache'),
+            'connection' => env('CACHE_CONNECTION'),
+            'lock_connection' => env('CACHE_LOCK_CONNECTION'),
         ],
 
         'file' => [
             'driver' => 'file',
-            'path' => storage_path('framework/cache/data'),
+            'path' => env('CACHE_PATH', storage_path('framework/cache/data')),
         ],
 
         'memcached' => [

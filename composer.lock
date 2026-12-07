@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "05c04bdcc31e86a0ccd2c6d9db4390db",
+    "content-hash": "d22244ab4bd8959e03a5c92d9a9df898",
     "packages": [
         {
             "name": "brick/math",
@@ -6552,6 +6552,55 @@
                 "source": "https://github.com/laravel/sail"
             },
             "time": "2026-10-15T08:53:46+00:00"
+        },
+        {
+            "name": "mathiasgrimm/laravel-cloud-binaries",
+            "version": "v1.5.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/mathiasgrimm/laravel-cloud-binaries.git",
+                "reference": "016b6ad8fa93e74f382fbe38ca7bdd6eb8fdab7f"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/mathiasgrimm/laravel-cloud-binaries/zipball/016b6ad8fa93e74f382fbe38ca7bdd6eb8fdab7f",
+                "reference": "016b6ad8fa93e74f382fbe38ca7bdd6eb8fdab7f",
+                "shasum": ""
+            },
+            "bin": [
+                "bin/jpegoptim",
+                "bin/optipng",
+                "bin/pngquant",
+                "bin/cwebp",
+                "bin/dwebp",
+                "bin/avifenc",
+                "bin/avifdec",
+                "bin/gifsicle",
+                "bin/ffmpeg",
+                "bin/ffprobe",
+                "bin/magick",
+                "bin/zstd",
+                "bin/qpdf",
+                "bin/ssimulacra2",
+                "bin/butteraugli_main"
+            ],
+            "type": "library",
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "(MIT AND Apache-2.0 AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-or-later AND BSD-2-Clause AND BSD-2-Clause-Patent AND BSD-3-Clause AND Zlib AND ImageMagick)"
+            ],
+            "authors": [
+                {
+                    "name": "Mathias Grimm",
+                    "email": "mathiasgrimm@gmail.com"
+                }
+            ],
+            "description": "Pre-built static binaries for Laravel Cloud (jpegoptim, optipng, pngquant, cwebp, dwebp, avifenc, avifdec, gifsicle, ffmpeg, ffprobe, magick, zstd, qpdf, ssimulacra2, butteraugli_main)",
+            "support": {
+                "issues": "https://github.com/mathiasgrimm/laravel-cloud-binaries/issues",
+                "source": "https://github.com/mathiasgrimm/laravel-cloud-binaries/tree/v1.5.0"
+            },
+            "time": "2026-10-03T13:16:02+00:00"
         },
         {
             "name": "mockery/mockery",
