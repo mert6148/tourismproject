@@ -4,7 +4,7 @@ A responsive tourism starter site built with Laravel 10, Blade,Vite,Python Venv,
 
 ## Get started
 
-Requirements: PHP 8.1+, Composer, Node.js,venv,composer and npm.
+Requirements: PHP 8.1+, Composer, Node.js,venv and npm.
 
 1. Install dependencies:
 
