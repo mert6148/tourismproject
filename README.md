@@ -1,10 +1,10 @@
 # Elsewhere Travel
 
-A responsive tourism starter site built with Laravel 10, Blade, and Vite. Visitors can browse destinations and small-group trips, read detail pages, learn about the company, and send an inquiry.
+A responsive tourism starter site built with Laravel 10, Blade,Vite,Python Venv,Node Modules. Visitors can browse destinations and small-group trips, read detail pages, learn about the company, and send an inquiry.
 
 ## Get started
 
-Requirements: PHP 8.1+, Composer, Node.js, and npm.
+Requirements: PHP 8.1+, Composer, Node.js,venv,composer and npm.
 
 1. Install dependencies:
 
