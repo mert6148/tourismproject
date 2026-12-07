@@ -1,35 +1,334 @@
-laravel komutları:
+LARAVEL VE COMPOSER KOMUT REHBERI
+================================
 
-*laravel projesi oluşturmak için:
+Komutlari proje kok klasorunde (artisan ve composer.json dosyalarinin bulundugu klasorde) calistirin.
+PowerShell ornekleri Windows icindir. Komutlar burada sadece dokumantasyon olarak listelenmistir; otomatik calistirilmaz.
 
-composer create-project laravel/laravel example-app
 
-*laravel projesini çalıştırmak için:
+1. PHP, COMPOSER VE PROJE BILGISI
+---------------------------------
 
-php artisan serve
+PHP surumunu goster:
+    php --version
 
-*laravel projesini farklı portta çalıştırmak için
+Composer surumunu goster:
+    composer --version
 
-php artisan serve --port=8005
+Composer kurulumunu ve platformu denetle:
+    composer diagnose
 
-*laravel projesindeki tabloları veritabanına ilk defa migrate etmek için
+composer.json sozdizimini ve temel ayarlari dogrula:
+    composer validate
 
-php artisan migrate
+Laravel/PHP ortam bilgisini goster:
+    php artisan about
 
-*laravel projesindeki tabloları veritabanına tekra migrate etmek için
+Mevcut Artisan komutlarini listele:
+    php artisan list
 
-php artisan migrate:fresh
+Bir Artisan komutunun yardimini goster:
+    php artisan help migrate
+    php artisan help make:model
 
-* laravel projesindeki tabloları sahte veri ile aktarmak için
 
-php artisan migrate:fresh --seed
+2. LARAVEL PROJESI KURMA VE BAGIMLILIKLAR
+-----------------------------------------
 
-* github tan bir laravel projesini indirip çalıştırmak için sırasıyla
-    - projeyi zip olarak indir.
-    - zip ten çıkar
-    - vs code projeyi aç
-    - terminal ekranından composer update komutunu çalıştır
-    - .env isimli bir dosya oluştur
-    - .env.example dosyası içindekileri kopyalayıp .env dosyası içine yapıştır
-    - php artisan key:generate komutunu çalıştır
-    - php artisan serve komutu ile projeyi çalıştır.
+Yeni Laravel projesi olustur:
+    composer create-project laravel/laravel example-app
+
+Mevcut projedeki composer.lock dosyasina gore bagimliliklari kur:
+    composer install
+
+Gelistirme bagimliliklari olmadan kur (sunucu/production):
+    composer install --no-dev --optimize-autoloader
+
+Mevcut bagimliliklarin yeni uyumlu surumlerini ara ve composer.lock dosyasini guncelle:
+    composer update
+
+Tek paketi guncelle (kilit dosyasindaki uyumlulugu korumaya calisir):
+    composer update vendor/package
+
+Paketi projeye ekle:
+    composer require vendor/package
+
+Gelistirme bagimliligi ekle:
+    composer require --dev vendor/package
+
+Paketi kaldir:
+    composer remove vendor/package
+
+Paket bilgisi ve bagimliliklarini goster:
+    composer show
+    composer show vendor/package
+
+Guncel olmayan paketleri listele:
+    composer outdated
+
+Guvenlik aciklarini denetle:
+    composer audit
+
+PHP ve eklenti gereksinimlerini denetle:
+    composer check-platform-reqs
+
+Bir paketin neden kurulu oldugunu goster:
+    composer why vendor/package
+
+Bir paketi hangi paketlerin gerektirdigini goster:
+    composer depends vendor/package
+
+Composer autoload dosyalarini yeniden olustur:
+    composer dump-autoload
+
+Composer onbellegini temizle:
+    composer clear-cache
+
+
+3. UYGULAMAYI BASLATMA VE GELISTIRME
+------------------------------------
+
+Yerel gelistirme sunucusunu baslat (varsayilan port 8000):
+    php artisan serve
+
+Farkli portta baslat:
+    php artisan serve --port=8005
+
+Belirli arayuz/host adresinde baslat:
+    php artisan serve --host=127.0.0.1 --port=8000
+
+Ortam dosyasini .env.example dosyasindan kopyala (PowerShell):
+    if (!(Test-Path .env)) { Copy-Item .env.example .env }
+
+Uygulama anahtari olustur:
+    php artisan key:generate
+
+UYARI: Uretimde mevcut APP_KEY degerini degistirmek mevcut sifreli oturum/cerez verilerini
+gecersiz hale getirebilir. Mevcut anahtari yedeklemeden yeniden olusturmayin.
+
+Laravel interaktif konsolunu ac:
+    php artisan tinker
+
+Proje durumunu ve DB baglantisini kontrol et (bu projeye ozel):
+    php artisan app:status
+
+
+4. MIGRATION VE VERITABANI
+--------------------------
+
+Bekleyen migration'lari goster:
+    php artisan migrate:status
+
+Migration'lari calistir:
+    php artisan migrate
+
+Migration'lari production ortaminda onayla:
+    php artisan migrate --force
+
+Migration'in SQL etkisini calistirmadan incele:
+    php artisan migrate --pretend
+
+Son migration grubunu geri al:
+    php artisan migrate:rollback
+
+Son bir migration adimini geri al:
+    php artisan migrate:rollback --step=1
+
+Tum migration'lari geri alip yeniden calistir:
+    php artisan migrate:refresh
+
+Migration'lari calistirip ornek verileri ekle:
+    php artisan migrate --seed
+
+Ornek verileri ekle/guncelle:
+    php artisan db:seed
+
+Belirli seeder'i calistir:
+    php artisan db:seed --class=Database\\Seeders\\DatabaseSeeder
+
+Veritabani bilgisi ve tablo sayilarini goster (DBAL paketi gerektirebilir):
+    php artisan db:show
+    php artisan db:table destinations
+
+!!! VERI KAYBI UYARISI !!!
+    php artisan migrate:fresh
+    php artisan migrate:fresh --seed
+
+migrate:fresh tum tablolari siler ve migration'lari bastan kurar. Gercek/mevcut veritabani
+ve production ortaminda calistirmayin. --seed eklemek veri silme riskini azaltmaz.
+migrate:refresh migration'lari geri alir; veritabaninda veri kaybina yol acabilir.
+Yedek almadan bu komutlari calistirmayin.
+
+
+5. MODEL, MIGRATION, CONTROLLER VE DOSYA OLUSTURMA
+-------------------------------------------------
+
+Model olustur:
+    php artisan make:model Destination
+
+Model ve migration olustur:
+    php artisan make:model Destination --migration
+
+Model, migration, factory, seeder ve controller olustur:
+    php artisan make:model Destination -mfsc
+
+Migration olustur:
+    php artisan make:migration add_region_to_destinations_table
+
+Seeder olustur:
+    php artisan make:seeder DestinationSeeder
+
+Factory olustur:
+    php artisan make:factory DestinationFactory
+
+Controller olustur:
+    php artisan make:controller DestinationController
+
+Resource controller olustur:
+    php artisan make:controller DestinationController --resource
+
+Form request olustur:
+    php artisan make:request StoreDestinationRequest
+
+Middleware olustur:
+    php artisan make:middleware EnsureAdmin
+
+Mail sinifi olustur:
+    php artisan make:mail ContactInquiryNotification
+
+Job olustur:
+    php artisan make:job ProcessTourRequest
+
+Console command olustur:
+    php artisan make:command AppStatus
+
+Event/listener olustur:
+    php artisan make:event TourRequested
+    php artisan make:listener SendTourRequestNotification
+
+
+6. ROUTE VE UYGULAMA ONBELLEGI
+-------------------------------
+
+Tum route'lari listele:
+    php artisan route:list
+
+Route listesini filtrele:
+    php artisan route:list --path=api
+    php artisan route:list --name=trips
+
+Route onbellegini temizle:
+    php artisan route:clear
+
+Route onbellegini olustur (production):
+    php artisan route:cache
+
+Yapilandirma onbellegini temizle:
+    php artisan config:clear
+
+Yapilandirma onbellegini olustur:
+    php artisan config:cache
+
+Blade gorunum onbellegini temizle:
+    php artisan view:clear
+
+Blade gorunumlerini onceden derle:
+    php artisan view:cache
+
+Event onbellegini temizle/olustur:
+    php artisan event:clear
+    php artisan event:cache
+
+Laravel'in optimizasyon onbelleklerini temizle:
+    php artisan optimize:clear
+
+Production optimizasyonlarini uygula:
+    php artisan optimize
+
+Dosya depolama icin public symlink'i olustur:
+    php artisan storage:link
+
+
+7. TEST, FORMAT VE LOG
+----------------------
+
+Tum testleri calistir:
+    php artisan test
+
+Belirli bir test adini calistir:
+    php artisan test --filter=TourismWebsiteTest
+
+PHP kodunu Pint ile duzenle:
+    vendor/bin/pint
+
+Yalnizca degisen PHP dosyalarini Pint ile duzenle:
+    vendor/bin/pint --dirty
+
+Son log girdilerini goster:
+    php artisan pail
+
+Not: Pail komutu paketi kurulu degilse kullanilamaz.
+
+
+8. CACHE, QUEUE VE ZAMANLANMIS GOREVLER
+---------------------------------------
+
+Cache'i temizle:
+    php artisan cache:clear
+
+Queue worker baslat:
+    php artisan queue:work
+
+Queue worker'i bir sonraki istekte kapat:
+    php artisan queue:restart
+
+Zamanlanmis gorevleri goster:
+    php artisan schedule:list
+
+Zamanlanmis gorevleri bir defa calistir:
+    php artisan schedule:run
+
+
+9. FRONTEND (BU PROJEDE VITE/NPM KULLANILIR)
+---------------------------------------------
+
+Frontend paketlerini kur:
+    npm install
+
+Gelistirme sunucusunu baslat:
+    npm run dev
+
+Production frontend dosyalarini derle:
+    npm run build
+
+
+10. GITHUB'DAN INDIRILEN PROJEYI KURMA
+--------------------------------------
+
+1. Proje klasorunde terminal ac.
+2. .env yoksa .env.example dosyasindan kopyala.
+3. PHP bagimliliklarini composer install ile kur. composer update'i rutin kurulum
+   icin kullanma; bu komut bagimlilik surumlerini degistirebilir.
+4. Gerekirse .env icinde veritabani ayarlarini yap.
+5. APP_KEY bos ise php artisan key:generate calistir.
+6. php artisan migrate --seed ile migration ve ornek verileri yukle.
+7. npm install ve npm run build komutlarini calistir.
+8. php artisan serve ile yerel sunucuyu baslat.
+
+Ornek PowerShell:
+    if (!(Test-Path .env)) { Copy-Item .env.example .env }
+    composer install
+    php artisan key:generate
+    php artisan migrate --seed
+    npm install
+    npm run build
+    php artisan serve
+
+Production ortamina kod gonderirken:
+    composer install --no-dev --optimize-autoloader
+    php artisan migrate --force
+    php artisan config:cache
+    php artisan route:cache
+    php artisan view:cache
+
+Production komutlarini calistirmadan once yedek alin, .env ve gizli anahtarlari
+surum kontrolune eklemeyin, ve hedef veritabanini dogrulayin.
