@@ -1,29 +1,32 @@
 <?php
 
-namespace Illuminate\Foundation\Testing;
+declare(strict_types=1);
+
+namespace TourismProject\Testing;
 
 use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Foundation\Application;
 
-class CreatesApplication
+final class ApplicationBootstrap
 {
-    /**
-     * Creates the application.
-     *
-     * @return \Illuminate\Foundation\Application
-     */
-    public function createApplication(): Application
+    public static function create(): Application
     {
-        $app = require __DIR__.'/../../bootstrap/app.php';
+        $application = require dirname(__DIR__, 2).'/bootstrap/app.php';
 
-        $app->make(Kernel::class)->bootstrap();
+        $application->make(Kernel::class)->bootstrap();
 
-        return $app;
+        return $application;
     }
 
-    /**
-     * Creates the application.
-     *
-     * @return \Illuminate\Foundation\Application
-     */
+    public static function createWithEnvironment(string $environment): Application
+    {
+        env('APP_ENV', $environment);
+        var_dump('APP_ENV: '.env('APP_ENV'));
+
+        $application = require dirname(__DIR__, 2).'/bootstrap/app.php';
+
+        $application->make(Kernel::class)->bootstrap();
+
+        return $application;
+    }
 }
