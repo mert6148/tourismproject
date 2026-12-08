@@ -41,6 +41,12 @@ Requirements: PHP 8.1+, Composer, Node.js,venv and npm.
 
 The sample destinations and trip packages are managed by `DatabaseSeeder`; rerun `php artisan db:seed` to add or refresh them. Contact form submissions are validated and saved to `contact_inquiries`. The seeded photography is served by Unsplash, so those images require an internet connection.
 
+On Windows, run `composer.bat` from the project directory (or double-click it) to install the locked PHP and npm dependencies, create `.env` only if missing, generate `APP_KEY` only when blank, and build frontend assets. It does not run database migrations or seeders. Run `composer.bat --help` to see options; regular Composer commands can still be passed through, for example `composer.bat audit`.
+
+## Application status command
+
+Run `php artisan app:status` from the project root to check the application name, environment, cache driver, app-key presence, and database connectivity. It is a read-only Artisan command and does not run PowerShell or accept arbitrary command input.
+
 ## Cache storage
 
 The cache backend is selected with `CACHE_DRIVER` in `.env`. Use `file` for local development (the default) or `database` to store cache entries and locks in the configured database. The database cache tables are created by `php artisan migrate`. Optional `CACHE_TABLE`, `CACHE_CONNECTION`, and `CACHE_LOCK_CONNECTION` settings let you select the cache table and database connections; `CACHE_PATH` can override the file cache directory. After changing cache settings in a deployment with cached configuration, run `php artisan config:cache`.
