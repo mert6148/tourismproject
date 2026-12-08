@@ -9,8 +9,9 @@
             @if (session('status'))<div class="form-success" role="status">{{ session('status') }}</div>@endif
             @if (session('mail_status'))<div class="form-success" role="status">{{ session('mail_status') }}</div>@endif
             @if (session('mail_warning'))<div class="form-warning" role="status">{{ session('mail_warning') }}</div>@endif
-            <form class="contact-form" method="POST" action="{{ route('contact.submit') }}">
+            <form class="contact-form" method="POST" action="{{ route('contact.submit') }}" data-contact-form>
                 @csrf
+                <div class="form-success" role="status" aria-live="polite" data-contact-feedback hidden></div>
                 <div class="form-row"><label for="name">Your name</label><input id="name" name="name" type="text" value="{{ old('name') }}" autocomplete="name" required>@error('name')<span class="field-error">{{ $message }}</span>@enderror</div>
                 <div class="form-row"><label for="email">Email address</label><input id="email" name="email" type="email" value="{{ old('email') }}" autocomplete="email" required>@error('email')<span class="field-error">{{ $message }}</span>@enderror</div>
                 <div class="form-row"><label for="subject">What’s on your mind?</label><input id="subject" name="subject" type="text" value="{{ old('subject', request('subject')) }}" required>@error('subject')<span class="field-error">{{ $message }}</span>@enderror</div>
