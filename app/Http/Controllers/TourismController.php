@@ -10,6 +10,7 @@ use App\Models\Destination;
 use App\Models\Reservation;
 use App\Models\TourPackage;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller as BaseController;
@@ -22,7 +23,7 @@ class TourismController extends BaseController
 {
     public function home(): View
     {
-        return view('tourism.home', [
+        return view('index', [
             'destinations' => Destination::where('is_featured', true)->orderBy('sort_order')->take(3)->get(),
             'tours' => TourPackage::where('is_featured', true)->with('destination')->orderBy('sort_order')->take(3)->get(),
         ]);
@@ -38,7 +39,7 @@ class TourismController extends BaseController
         return view('tourism.contact');
     }
 
-    public function submitContact(Request $request): RedirectResponse
+    public function submitContact(Request $request): RedirectResponse|JsonResponse
     {
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:120'],
@@ -53,6 +54,15 @@ class TourismController extends BaseController
             'contact inquiry',
             $inquiry
         );
+
+        if ($request->expectsJson()) {
+            $response = ['message' => 'Thanks for reaching out. Your message has been saved.'];
+            $response[$mailDelivered ? 'mail_status' : 'mail_warning'] = $mailDelivered
+                ? 'Our travel team has been notified and will be in touch soon.'
+                : 'Your message is saved, but its email notification could not be delivered. Please contact our travel team directly.';
+
+            return response()->json($response, 201);
+        }
 
         $redirect = redirect()->route('contact')->with('status', 'Thanks for reaching out. Your message has been saved.');
 
@@ -125,7 +135,7 @@ class TourismController extends BaseController
         return view('tourism.reservations.create', ['tour' => $tourPackage->load('destination')]);
     }
 
-    public function submitReservation(Request $request, TourPackage $tourPackage): RedirectResponse
+    public function submitReservation(Request $request, TourPackage $tourPackage): RedirectResponse|JsonResponse
     {
         $validated = $request->validate([
             'customer_name' => ['required', 'string', 'max:120'],
@@ -150,6 +160,16 @@ class TourismController extends BaseController
 
         $redirect = redirect()->route('reservations.create', $tourPackage)
             ->with('status', 'Your trip request has been saved. This is not a confirmed booking; our team will contact you to discuss availability.');
+
+        if ($request->expectsJson()) {
+            $response = ['message' => 'Your trip request has been saved as pending. This is not a confirmed booking; our team will contact you to discuss availability.'];
+            $response[$notificationDelivered && $confirmationDelivered ? 'mail_status' : 'mail_warning'] =
+                $notificationDelivered && $confirmationDelivered
+                    ? 'We have emailed a copy of your request to you and our travel team.'
+                    : 'Your request is saved, but one or more emails could not be delivered. Please contact our travel team directly.';
+
+            return response()->json($response, 201);
+        }
 
         return $notificationDelivered && $confirmationDelivered
             ? $redirect->with('mail_status', 'We have emailed a copy of your request to you and our travel team.')
