@@ -1,6 +1,18 @@
 # Elsewhere Travel
 
-A responsive tourism starter site built with Laravel 10, Blade,Vite,Python Venv,Node Modules. Visitors can browse destinations and small-group trips, read detail pages, learn about the company, and send an inquiry.
+A responsive tourism starter site built with Laravel 10, Blade, Vite, and Python utilities. Visitors can browse destinations and small-group trips, read detail pages, learn about the company, and send an inquiry.
+
+## Languages and technologies
+
+- **PHP** — Laravel application, controllers, models, migrations, seeders, and Blade templates.
+- **Blade / HTML** — server-rendered page layouts, components, and email views.
+- **JavaScript** — frontend interactions and Vite entry points.
+- **TypeScript** — a small number of typed frontend/support files.
+- **Python** — optional API, scanner, and development/test command utilities.
+- **CSS** — responsive site styling.
+- **SQL** — database schema and sample-data scripts.
+
+The project also includes Windows `.bat` and PowerShell scripts for setup and development tasks. It does not contain application source code written in Java or C#.
 
 ## Get started
 
